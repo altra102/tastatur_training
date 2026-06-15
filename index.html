@@ -498,16 +498,11 @@ function showChallenge(c) {
 }
 
 function highlightKeys(main, mods) {
-  // Use first shift option only for mod highlight
+  // Nur die erste (linke) Shift-/Mod-Taste hervorheben
   const modId = mods[0];
   if (modId) {
     const modEl = document.getElementById('k-' + modId);
     if (modEl) modEl.classList.add('hl-mod');
-    // Also highlight the other shift side faintly if it's a shift combo
-    if (mods.length > 1) {
-      const modEl2 = document.getElementById('k-' + mods[1]);
-      if (modEl2) modEl2.classList.add('hl-mod');
-    }
   }
   main.forEach(id => {
     const el = document.getElementById('k-' + id);
@@ -573,6 +568,11 @@ document.addEventListener('keydown', (e) => {
     // Ignore modifier keys themselves as wrong answers
     if (['Shift','Control','Alt','AltGraph','CapsLock','Tab','OS','Meta'].includes(e.key)) return;
     combo = 0; hideComboBadge();
+    if (!trainingMode) {
+      score = Math.max(0, score - 5);
+      updateHUD();
+      showScorePopup('-5', '#f87171');
+    }
     animCard('err');
   }
 });
